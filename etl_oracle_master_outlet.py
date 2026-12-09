@@ -343,11 +343,11 @@ def process_partition(iterator):
             else: # UPDATE
                 cur.execute(f"""
                     UPDATE {PG_SCHEMA}.m_outlet
-                        modified_on = %s, modified_by = %s
-                    WHERE dist_id = %s AND outlet_id = %s
                     SET outlet_name = %s, owner_name = %s, channel_id = %s, addr = %s, longitude = %s, 
                         latitude = %s, barcode = %s, group_payer_id = %s, group_disc_id = %s, 
                         group_outlet_id = %s, group_harga_id = %s, specific_outlet_id = %s, 
+                        modified_on = %s, modified_by = %s
+                    WHERE dist_id = %s AND outlet_id = %s
                 """, (
                     row['outlet_name'], row['owner_name'], row['channel_id'], row['addr'], row['longitude'],
                     row['latitude'], row['barcode'], row['group_payer_id'], row['group_disc_id'],
